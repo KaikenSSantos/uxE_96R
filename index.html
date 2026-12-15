@@ -50,6 +50,7 @@
 
       .desktop-icons {
         flex-direction: row !important;
+        flex-wrap: wrap;
       }
     }
 
@@ -177,13 +178,19 @@
       margin-bottom: 8px;
     }
 
-    .tabs {
+    .tabs, .subtabs {
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
       margin-bottom: 10px;
       border-bottom: 2px solid var(--bevel-dark);
       padding-bottom: 6px;
+    }
+
+    .subtabs {
+      border-bottom: 1px dashed var(--bevel-dark);
+      background: #ecece6;
+      padding: 6px;
     }
 
     button, input, textarea, select {
@@ -209,7 +216,7 @@
       border-bottom: 2px solid var(--bevel-light);
     }
 
-    button.active-tab {
+    button.active-tab, button.active-subtab {
       background: var(--navy);
       color: #ffffff;
       font-weight: bold;
@@ -230,19 +237,42 @@
       width: 100%;
     }
 
-    .tab-content {
+    .tab-content, .home-subpanel {
       display: none;
     }
 
-    .tab-content.active {
+    .tab-content.active, .home-subpanel.active {
       display: block;
     }
 
-    .post-card {
+    .post-card, .note-card {
       background: var(--bg-thread);
       border: 1px solid #999999;
       padding: 8px 10px;
       margin-bottom: 10px;
+    }
+
+    .note-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dotted #aaaaaa;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .note-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-title-wrap img {
+      width: 18px;
+      height: 18px;
+      image-rendering: pixelated;
     }
 
     .post-meta {
@@ -451,6 +481,11 @@
         <span>UXE-96.EXE</span>
       </button>
 
+      <button type="button" class="desktop-icon" id="openNotesShortcutIcon">
+        <img id="notepadShortcutImg" src="ico/notepad_1.ico" alt="Notes" />
+        <span id="notesShortcutLabel">Notes</span>
+      </button>
+
       <button type="button" class="desktop-icon" id="recycleBinIcon">
         <img id="trashIconImg" src="ico/recycle_bin_file.ico" alt="Recycle Bin" />
         <span id="trashLabel">Recycle Bin</span>
@@ -505,19 +540,63 @@
                 <button type="button" data-tab="language" id="tabBtnLanguage">Language</button>
               </nav>
 
-              <!-- HOME -->
+              <!-- HOME (COM BOTÕES DE CREW/WALL, ANOTAÇÕES E ASSISTENTE VIRTUAL) -->
               <section id="tab-home" class="tab-content active">
-                <h3 id="feedHeading">Crew Wall (Thread Style)</h3>
-                <form id="postForm">
-                  <input id="postTitle" type="text" required style="margin-bottom: 6px;" />
-                  <textarea id="postBody" rows="3" required></textarea>
-                  <div style="margin-top: 6px;">
-                    <button type="submit" id="postSubmitBtn">Post thread</button>
-                  </div>
-                </form>
+                <div class="subtabs" id="homeSubtabsNav">
+                  <button type="button" class="active-subtab" data-subtab="crew" id="subBtnCrew">Crew / Wall</button>
+                  <button type="button" data-subtab="notes" id="subBtnNotes">Notes</button>
+                  <button type="button" data-subtab="assistant" id="subBtnAssistant">Virtual Assistant</button>
+                </div>
 
-                <hr style="margin: 12px 0;" />
-                <div id="feedContainer"></div>
+                <!-- SUB-ABA 1: CREW / WALL -->
+                <div id="subpanel-crew" class="home-subpanel active">
+                  <h3 id="feedHeading">Crew Wall (Thread Style)</h3>
+                  <form id="postForm">
+                    <input id="postTitle" type="text" required style="margin-bottom: 6px;" />
+                    <textarea id="postBody" rows="3" required></textarea>
+                    <div style="margin-top: 6px;">
+                      <button type="submit" id="postSubmitBtn">Post thread</button>
+                    </div>
+                  </form>
+
+                  <hr style="margin: 12px 0;" />
+                  <div id="feedContainer"></div>
+                </div>
+
+                <!-- SUB-ABA 2: ANOTAÇÕES (NOTEPAD) -->
+                <div id="subpanel-notes" class="home-subpanel">
+                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                    <img id="notesHeadingIcon" src="ico/notepad_1.ico" alt="Notes" style="width: 24px; height: 24px; image-rendering: pixelated;" />
+                    <h3 id="notesHeading" style="margin: 0;">ARG Notes</h3>
+                  </div>
+
+                  <form id="noteForm">
+                    <input id="noteTitleInput" type="text" required style="margin-bottom: 6px;" />
+                    <textarea id="noteBodyInput" rows="3" required></textarea>
+                    <div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">
+                      <button type="submit" id="noteSaveBtn">Save note</button>
+                      <button type="button" id="restoreDefaultNotesBtn">Restore tutorial notes</button>
+                    </div>
+                  </form>
+
+                  <hr style="margin: 12px 0;" />
+                  <div id="notesContainer"></div>
+                </div>
+
+                <!-- SUB-ABA 3: ASSISTENTE VIRTUAL -->
+                <div id="subpanel-assistant" class="home-subpanel">
+                  <h3 id="assistantHeading">UXE-96 Virtual Assistant</h3>
+                  <p id="assistantDesc" style="font-size: 12px; color: var(--muted); margin-top: 0;">
+                    Ask for clues, check your notes, or test ARG commands.
+                  </p>
+
+                  <div class="chat-log" id="assistantLog"></div>
+
+                  <form id="assistantForm" class="row-inline">
+                    <input id="assistantInput" type="text" required />
+                    <button type="submit" id="assistantSendBtn">Ask</button>
+                  </form>
+                </div>
               </section>
 
               <!-- FRIENDS -->
@@ -568,11 +647,15 @@
                 <hr style="margin: 14px 0;" />
                 <h4>Desktop Icons (.ICO / .PNG)</h4>
                 <p style="font-size: 12px; color: var(--muted);">
-                  Place <code>computer_3.ico</code> and <code>recycle_bin_file.ico</code> inside the <code>ico/</code> folder next to this HTML file, or pick custom icon files below:
+                  Place <code>computer_3.ico</code>, <code>notepad_1.ico</code> and <code>recycle_bin_file.ico</code> inside the <code>ico/</code> folder next to this HTML file, or pick custom icon files below:
                 </p>
                 <div style="margin-bottom: 8px;">
                   <label for="appIconFile"><strong>UXE-96.EXE icon:</strong></label>
                   <input id="appIconFile" type="file" accept=".ico,.png,.jpg,.jpeg,.gif" />
+                </div>
+                <div style="margin-bottom: 8px;">
+                  <label for="noteIconFile"><strong>Notes icon:</strong></label>
+                  <input id="noteIconFile" type="file" accept=".ico,.png,.jpg,.jpeg,.gif" />
                 </div>
                 <div style="margin-bottom: 8px;">
                   <label for="trashIconFile"><strong>Recycle Bin icon:</strong></label>
@@ -591,6 +674,15 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
+    // =========================================================================
+    // TEXTOS DAS 2 NOTAS INICIAIS (TUTORIAL DO ARG) — EDITE AQUI QUANDO QUISER
+    // =========================================================================
+    const TUTORIAL_NOTE_1_TITLE = "01 - Presentation";
+    const TUTORIAL_NOTE_1_TEXT = "[Presentation note placeholder - describe what goes in Note 1 here.]";
+
+    const TUTORIAL_NOTE_2_TITLE = "02 - Second Note";
+    const TUTORIAL_NOTE_2_TEXT = "[Second note placeholder - describe what goes in Note 2 here.]";
+
     const FIREBASE_CONFIG = {
       apiKey: "",
       authDomain: "",
@@ -616,6 +708,7 @@
         alertTitle: "System Warning",
         alertMessage: "Warning: the communication system is not working very well right now (requests and messages may fail or not sync until multiplayer/backend setup is ready).",
         alertIconLabel: "Comm Alert",
+        notesShortcut: "Notes",
         trash: "Recycle Bin",
         trashNotice: "Recycle Bin: not active yet.",
         winOpened: "UXE-96.EXE opened.",
@@ -632,6 +725,9 @@
         tabFriends: "Friends",
         tabChat: "Private Chat",
         tabLang: "Language",
+        subCrew: "Crew / Wall",
+        subNotes: "Notes",
+        subAssistant: "Virtual Assistant",
         feedHeading: "Crew Wall (Thread Style)",
         postTitlePh: "Thread title or note...",
         postBodyPh: "Write what is going on...",
@@ -639,6 +735,22 @@
         noPosts: "No threads posted yet. Create the first one above.",
         replyPh: "Reply to thread...",
         replyBtn: "Reply",
+        notesHeading: "ARG Notes",
+        noteTitlePh: "Note title...",
+        noteBodyPh: "Write your ARG note or clue...",
+        noteSaveBtn: "Save note",
+        restoreNotesBtn: "Restore tutorial notes",
+        deleteNoteBtn: "Delete",
+        noNotes: "No notes saved.",
+        assistantHeading: "UXE-96 Virtual Assistant",
+        assistantDesc: "Ask for clues, check your notes, or test ARG commands.",
+        assistantPh: "Type a message or command (e.g. help, notes, clue)...",
+        assistantSendBtn: "Ask",
+        assistantGreeting: "SYS-96 Assistant online. Type 'help' to see available ARG commands or check your 2 tutorial notes in Notes.",
+        assistantHelp: "Commands: 'help' (list commands), 'notes' (count/read your notes), 'clue' (ARG hint), or ask anything about UXE-96.",
+        assistantNotesReply: "You currently have {count} note(s) in Notes. Open the Notes sub-tab to inspect the tutorial entries.",
+        assistantClueReply: "ARG Hint: read both tutorial notes in the Notes tab carefully and keep an eye on strange details across the system.",
+        assistantFallback: "SYS-96 heard: \"{msg}\". Try typing 'help', 'notes', or 'clue' while your ARG events are being wired up.",
         sendReqHeading: "Send Friend Request",
         friendInputPh: "Enter your friend's exact nick...",
         sendReqBtn: "Send request",
@@ -678,6 +790,7 @@
         alertTitle: "システム警告",
         alertMessage: "注意：通信システムはまだうまく機能していません（マルチプレイヤー／バックエンドの準備ができるまで、申請やメッセージが正常に同期されない場合があります）。",
         alertIconLabel: "通信アラート",
+        notesShortcut: "メモ",
         trash: "ごみ箱",
         trashNotice: "ごみ箱：まだ無効です。",
         winOpened: "UXE-96.EXE を開きました。",
@@ -694,6 +807,9 @@
         tabFriends: "フレンド",
         tabChat: "プライベートチャット",
         tabLang: "言語",
+        subCrew: "クルー／掲示板",
+        subNotes: "メモ",
+        subAssistant: "仮想アシスタント",
         feedHeading: "みんなの掲示板（スレッド形式）",
         postTitlePh: "スレッドのタイトルやメモ...",
         postBodyPh: "いま起きていることを書こう...",
@@ -701,6 +817,22 @@
         noPosts: "まだスレッドがありません。上から投稿してください。",
         replyPh: "スレッドに返信...",
         replyBtn: "返信",
+        notesHeading: "ARG メモ",
+        noteTitlePh: "メモのタイトル...",
+        noteBodyPh: "ARGのメモや手がかりを書く...",
+        noteSaveBtn: "メモを保存",
+        restoreNotesBtn: "チュートリアルメモを復元",
+        deleteNoteBtn: "削除",
+        noNotes: "メモはありません。",
+        assistantHeading: "UXE-96 仮想アシスタント",
+        assistantDesc: "手がかりを聞いたり、メモを確認したり、ARGコマンドを試せます。",
+        assistantPh: "メッセージやコマンドを入力（例：help, notes, clue）...",
+        assistantSendBtn: "送信",
+        assistantGreeting: "SYS-96 アシスタント起動完了。'help' と入力するとコマンド一覧を確認できます。",
+        assistantHelp: "コマンド：'help'（一覧）、'notes'（メモ数確認）、'clue'（ヒント）。",
+        assistantNotesReply: "現在 {count} 件のメモがあります。メモタブからチュートリアルメモを確認してください。",
+        assistantClueReply: "ARGヒント：メモタブにある2つのチュートリアルメモをよく読んでみてください。",
+        assistantFallback: "SYS-96 受信：「{msg}」。'help'、'notes'、'clue' を試してみてください。",
         sendReqHeading: "フレンド申請を送る",
         friendInputPh: "相手の正確なニックネームを入力...",
         sendReqBtn: "申請を送る",
@@ -740,6 +872,7 @@
         alertTitle: "系统警告",
         alertMessage: "提示：当前通信系统运行不太正常（在联机/后端功能准备好之前，好友请求和消息可能无法正常同步）。",
         alertIconLabel: "通信提示",
+        notesShortcut: "记事本",
         trash: "回收站",
         trashNotice: "回收站：暂未启用。",
         winOpened: "已打开 UXE-96.EXE。",
@@ -756,6 +889,9 @@
         tabFriends: "好友",
         tabChat: "私聊",
         tabLang: "语言",
+        subCrew: "讨论墙",
+        subNotes: "记事本",
+        subAssistant: "虚拟助手",
         feedHeading: "讨论墙（帖子模式）",
         postTitlePh: "帖子标题或留言...",
         postBodyPh: "写下你想分享的内容...",
@@ -763,6 +899,22 @@
         noPosts: "还没有帖子，在上方发布第一条吧。",
         replyPh: "回复帖子...",
         replyBtn: "回复",
+        notesHeading: "ARG 记事本",
+        noteTitlePh: "笔记标题...",
+        noteBodyPh: "写下你的 ARG 笔记或线索...",
+        noteSaveBtn: "保存笔记",
+        restoreNotesBtn: "恢复教程笔记",
+        deleteNoteBtn: "删除",
+        noNotes: "暂无笔记。",
+        assistantHeading: "UXE-96 虚拟助手",
+        assistantDesc: "询问线索、查看笔记或测试 ARG 指令。",
+        assistantPh: "输入消息或指令（例如 help、notes、clue）...",
+        assistantSendBtn: "发送",
+        assistantGreeting: "SYS-96 助手已上线。输入 'help' 查看可用指令，或到记事本查看两条教程笔记。",
+        assistantHelp: "指令：'help'（指令列表）、'notes'（笔记数量）、'clue'（ARG 提示）。",
+        assistantNotesReply: "你当前有 {count} 条笔记。可在记事本中查看教程内容。",
+        assistantClueReply: "ARG 提示：仔细阅读记事本中的两条教程笔记，留意系统里的细节。",
+        assistantFallback: "SYS-96 收到：“{msg}”。可以试试输入 'help'、'notes' 或 'clue'。",
         sendReqHeading: "发送好友请求",
         friendInputPh: "输入好友的确切昵称...",
         sendReqBtn: "发送请求",
@@ -802,6 +954,7 @@
         alertTitle: "Advertencia del Sistema",
         alertMessage: "Aviso: el sistema de comunicación no está funcionando muy bien por ahora (las solicitudes y mensajes pueden fallar o no sincronizarse hasta que esté listo el multijugador).",
         alertIconLabel: "Alerta Red",
+        notesShortcut: "Notas",
         trash: "Papelera",
         trashNotice: "Papelera: función aún inactiva.",
         winOpened: "UXE-96.EXE abierto.",
@@ -818,6 +971,9 @@
         tabFriends: "Amigos",
         tabChat: "Chat Privado",
         tabLang: "Idioma",
+        subCrew: "Muro / Grupo",
+        subNotes: "Notas",
+        subAssistant: "Asistente Virtual",
         feedHeading: "Muro de la Banda (Estilo Hilo)",
         postTitlePh: "Título del hilo o nota...",
         postBodyPh: "Escribe lo que está pasando...",
@@ -825,6 +981,22 @@
         noPosts: "Aún no hay hilos. Crea el primero arriba.",
         replyPh: "Responder en el hilo...",
         replyBtn: "Responder",
+        notesHeading: "Notas del ARG",
+        noteTitlePh: "Título de la nota...",
+        noteBodyPh: "Escribe tu nota o pista del ARG...",
+        noteSaveBtn: "Guardar nota",
+        restoreNotesBtn: "Restaurar notas tutoriales",
+        deleteNoteBtn: "Borrar",
+        noNotes: "No hay notas guardadas.",
+        assistantHeading: "Asistente Virtual UXE-96",
+        assistantDesc: "Pide pistas, revisa tus notas o prueba comandos del ARG.",
+        assistantPh: "Escribe un mensaje o comando (ej. help, notes, clue)...",
+        assistantSendBtn: "Preguntar",
+        assistantGreeting: "Asistente SYS-96 listo. Escribe 'help' para ver comandos o abre Notas para leer las 2 notas tutoriales.",
+        assistantHelp: "Comandos: 'help' (comandos), 'notes' (conteo de notas), 'clue' (pista del ARG).",
+        assistantNotesReply: "Tienes {count} nota(s) guardada(s). Abre la pestaña Notas para ver las tutoriales.",
+        assistantClueReply: "Pista ARG: lee bien las dos notas tutoriales en Notas y fíjate en los detalles del sistema.",
+        assistantFallback: "SYS-96 recibió: \"{msg}\". Prueba escribir 'help', 'notes' o 'clue'.",
         sendReqHeading: "Enviar Solicitud de Amistad",
         friendInputPh: "Escribe el apodo exacto de tu amigo...",
         sendReqBtn: "Enviar solicitud",
@@ -864,6 +1036,7 @@
         alertTitle: "Aviso do Sistema",
         alertMessage: "Aviso: o sistema de comunicação não está funcionando muito bem no momento (pedidos e mensagens podem falhar ou não sincronizar até a parte multiplayer ficar pronta).",
         alertIconLabel: "Aviso Rede",
+        notesShortcut: "Anotações",
         trash: "Lixeira",
         trashNotice: "Lixeira: função ainda não ativada.",
         winOpened: "UXE-96.EXE aberto.",
@@ -880,6 +1053,9 @@
         tabFriends: "Amigos",
         tabChat: "Conversa Privada",
         tabLang: "Idioma",
+        subCrew: "Crew / Mural",
+        subNotes: "Anotações",
+        subAssistant: "Assistente Virtual",
         feedHeading: "Mural da Galera (Estilo Thread)",
         postTitlePh: "Título da thread ou recado...",
         postBodyPh: "Escreva o que está rolando...",
@@ -887,6 +1063,22 @@
         noPosts: "Nenhuma thread postada ainda. Crie a primeira acima.",
         replyPh: "Responder na thread...",
         replyBtn: "Responder",
+        notesHeading: "Anotações do ARG",
+        noteTitlePh: "Título da anotação...",
+        noteBodyPh: "Escreva sua anotação ou pista do ARG...",
+        noteSaveBtn: "Salvar anotação",
+        restoreNotesBtn: "Restaurar notas iniciais",
+        deleteNoteBtn: "Excluir",
+        noNotes: "Nenhuma anotação salva.",
+        assistantHeading: "Assistente Virtual UXE-96",
+        assistantDesc: "Peça dicas, confira suas anotações ou teste comandos do ARG.",
+        assistantPh: "Digite uma mensagem ou comando (ex.: help, notes, clue)...",
+        assistantSendBtn: "Perguntar",
+        assistantGreeting: "Assistente SYS-96 online. Digite 'help' para ver comandos ou abra Anotações para ler as 2 notas iniciais.",
+        assistantHelp: "Comandos: 'help' (lista), 'notes' (contagem de notas), 'clue' (dica do ARG).",
+        assistantNotesReply: "Você tem {count} anotação(ões) salva(s). Veja as notas iniciais na aba Anotações.",
+        assistantClueReply: "Dica do ARG: leia as duas anotações iniciais com atenção e observe os detalhes do sistema.",
+        assistantFallback: "SYS-96 recebeu: \"{msg}\". Tente digitar 'help', 'notes' ou 'clue'.",
         sendReqHeading: "Enviar Pedido de Amizade",
         friendInputPh: "Digite o nick exato do seu amigo...",
         sendReqBtn: "Enviar pedido",
@@ -926,6 +1118,7 @@
         alertTitle: "Aviso do Sistema",
         alertMessage: "Aviso: o sistema de comunicação não está a funcionar muito bem de momento (pedidos e mensagens podem falhar ou não sincronizar até a parte multijogador ficar pronta).",
         alertIconLabel: "Aviso Rede",
+        notesShortcut: "Anotações",
         trash: "Reciclagem",
         trashNotice: "Reciclagem: funcionalidade ainda não ativa.",
         winOpened: "UXE-96.EXE aberto.",
@@ -942,6 +1135,9 @@
         tabFriends: "Amigos",
         tabChat: "Conversa Privada",
         tabLang: "Idioma",
+        subCrew: "Crew / Mural",
+        subNotes: "Anotações",
+        subAssistant: "Assistente Virtual",
         feedHeading: "Mural da Malta (Estilo Tópico)",
         postTitlePh: "Título do tópico ou recado...",
         postBodyPh: "Escreve o que está a acontecer...",
@@ -949,6 +1145,22 @@
         noPosts: "Ainda não há tópicos publicados. Cria o primeiro acima.",
         replyPh: "Responder no tópico...",
         replyBtn: "Responder",
+        notesHeading: "Anotações do ARG",
+        noteTitlePh: "Título da anotação...",
+        noteBodyPh: "Escreve a tua anotação ou pista do ARG...",
+        noteSaveBtn: "Guardar anotação",
+        restoreNotesBtn: "Repor notas iniciais",
+        deleteNoteBtn: "Eliminar",
+        noNotes: "Sem anotações guardadas.",
+        assistantHeading: "Assistente Virtual UXE-96",
+        assistantDesc: "Pede dicas, vê as tuas anotações ou testa comandos do ARG.",
+        assistantPh: "Escreve uma mensagem ou comando (ex.: help, notes, clue)...",
+        assistantSendBtn: "Perguntar",
+        assistantGreeting: "Assistente SYS-96 online. Escreve 'help' para ver comandos ou abre Anotações para ler as 2 notas iniciais.",
+        assistantHelp: "Comandos: 'help' (lista), 'notes' (contagem de notas), 'clue' (dica do ARG).",
+        assistantNotesReply: "Tens {count} anotação(ões) guardada(s). Vê as notas iniciais em Anotações.",
+        assistantClueReply: "Dica do ARG: lê bem as duas anotações iniciais e repara nos detalhes do sistema.",
+        assistantFallback: "SYS-96 recebeu: \"{msg}\". Tenta escrever 'help', 'notes' ou 'clue'.",
         sendReqHeading: "Enviar Pedido de Amizade",
         friendInputPh: "Escreve o nick exato do teu amigo...",
         sendReqBtn: "Enviar pedido",
@@ -984,18 +1196,38 @@
       }
     };
 
-    const LOCAL_KEY = "uxe96_social_v1";
+    const LOCAL_KEY = "uxe96_social_v2";
+
+    function getDefaultNotes() {
+      return [
+        {
+          id: "n-tut-1",
+          title: TUTORIAL_NOTE_1_TITLE,
+          body: TUTORIAL_NOTE_1_TEXT,
+          isTutorial: true
+        },
+        {
+          id: "n-tut-2",
+          title: TUTORIAL_NOTE_2_TITLE,
+          body: TUTORIAL_NOTE_2_TEXT,
+          isTutorial: true
+        }
+      ];
+    }
 
     const defaultLocal = {
       lang: "en",
       icons: {
         app: "",
+        note: "",
         trash: ""
       },
       profile: {
         name: "voce",
         status: "Online"
       },
+      notes: getDefaultNotes(),
+      assistantHistory: [],
       friendMeta: {},
       localUsers: {},
       localChats: {}
@@ -1010,7 +1242,9 @@
           ...structuredClone(defaultLocal),
           ...parsed,
           icons: { ...structuredClone(defaultLocal.icons), ...(parsed.icons || {}) },
-          profile: { ...structuredClone(defaultLocal.profile), ...(parsed.profile || {}) }
+          profile: { ...structuredClone(defaultLocal.profile), ...(parsed.profile || {}) },
+          notes: Array.isArray(parsed.notes) && parsed.notes.length > 0 ? parsed.notes : getDefaultNotes(),
+          assistantHistory: Array.isArray(parsed.assistantHistory) ? parsed.assistantHistory : []
         };
       } catch {
         return structuredClone(defaultLocal);
@@ -1056,6 +1290,7 @@
       return alias ? `${alias} (@${friendNick})` : `@${friendNick}`;
     }
 
+    // Popup de alerta
     const commAlertModal = document.getElementById("commAlertModal");
     const closeAlertOkBtn = document.getElementById("closeAlertOkBtn");
     const closeAlertTopBtn = document.getElementById("closeAlertTopBtn");
@@ -1073,12 +1308,25 @@
     closeAlertTopBtn.addEventListener("click", closeAlertModal);
     reopenAlertBtn.addEventListener("click", openAlertModal);
 
+    // Ícones da pasta ico/
     const appIconImg = document.getElementById("appIconImg");
+    const notepadShortcutImg = document.getElementById("notepadShortcutImg");
+    const notesHeadingIcon = document.getElementById("notesHeadingIcon");
     const trashIconImg = document.getElementById("trashIconImg");
 
     function renderIcons() {
-      appIconImg.src = localData.icons.app || "ico/computer_3.ico";
-      trashIconImg.src = localData.icons.trash || "ico/recycle_bin_file.ico";
+      const appSrc = localData.icons.app || "ico/computer_3.ico";
+      const noteSrc = localData.icons.note || "ico/notepad_1.ico";
+      const trashSrc = localData.icons.trash || "ico/recycle_bin_file.ico";
+
+      appIconImg.src = appSrc;
+      notepadShortcutImg.src = noteSrc;
+      notesHeadingIcon.src = noteSrc;
+      trashIconImg.src = trashSrc;
+
+      document.querySelectorAll(".note-item-icon").forEach((img) => {
+        img.src = noteSrc;
+      });
     }
 
     document.getElementById("appIconFile").addEventListener("change", (e) => {
@@ -1087,6 +1335,18 @@
       const reader = new FileReader();
       reader.onload = () => {
         localData.icons.app = String(reader.result || "");
+        saveLocal();
+        renderIcons();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("noteIconFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localData.icons.note = String(reader.result || "");
         saveLocal();
         renderIcons();
       };
@@ -1107,13 +1367,163 @@
 
     document.getElementById("resetIconsBtn").addEventListener("click", () => {
       localData.icons.app = "";
+      localData.icons.note = "";
       localData.icons.trash = "";
       document.getElementById("appIconFile").value = "";
+      document.getElementById("noteIconFile").value = "";
       document.getElementById("trashIconFile").value = "";
       saveLocal();
       renderIcons();
     });
 
+    // Sub-abas da Home
+    function switchHomeSubtab(subtabName) {
+      document.querySelectorAll("#homeSubtabsNav button").forEach((b) => {
+        b.classList.toggle("active-subtab", b.dataset.subtab === subtabName);
+      });
+      document.querySelectorAll(".home-subpanel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `subpanel-${subtabName}`);
+      });
+      if (subtabName === "notes") renderNotes();
+      if (subtabName === "assistant") renderAssistant();
+    }
+
+    document.querySelectorAll("#homeSubtabsNav button").forEach((btn) => {
+      btn.addEventListener("click", () => switchHomeSubtab(btn.dataset.subtab));
+    });
+
+    document.getElementById("openNotesShortcutIcon").addEventListener("click", () => {
+      mainWindow.classList.remove("hidden");
+      document.querySelector('#mainTabsNav button[data-tab="home"]').click();
+      switchHomeSubtab("notes");
+    });
+
+    // Anotações (Notes)
+    const notesContainer = document.getElementById("notesContainer");
+
+    function renderNotes() {
+      const noteSrc = localData.icons.note || "ico/notepad_1.ico";
+      notesContainer.innerHTML = "";
+
+      if (!localData.notes || localData.notes.length === 0) {
+        notesContainer.innerHTML = `<p>${escapeHtml(t("noNotes"))}</p>`;
+        return;
+      }
+
+      localData.notes.forEach((note) => {
+        const card = document.createElement("article");
+        card.className = "note-card";
+        card.innerHTML = `
+          <div class="note-header">
+            <div class="note-title-wrap">
+              <img class="note-item-icon" src="${escapeHtml(noteSrc)}" alt="Note" />
+              <strong>${escapeHtml(note.title)}</strong>
+            </div>
+            <button type="button" data-del-note="${escapeHtml(note.id)}">${escapeHtml(t("deleteNoteBtn"))}</button>
+          </div>
+          <p style="margin: 0; white-space: pre-line;">${escapeHtml(note.body)}</p>
+        `;
+        notesContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById("noteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const titleEl = document.getElementById("noteTitleInput");
+      const bodyEl = document.getElementById("noteBodyInput");
+      const title = titleEl.value.trim();
+      const body = bodyEl.value.trim();
+      if (!title || !body) return;
+
+      localData.notes.unshift({
+        id: "n" + Date.now().toString().slice(-6),
+        title,
+        body,
+        isTutorial: false
+      });
+
+      titleEl.value = "";
+      bodyEl.value = "";
+      saveLocal();
+      renderNotes();
+    });
+
+    document.getElementById("restoreDefaultNotesBtn").addEventListener("click", () => {
+      const tuts = getDefaultNotes();
+      tuts.forEach((tut) => {
+        if (!localData.notes.some((n) => n.id === tut.id)) {
+          localData.notes.unshift(tut);
+        }
+      });
+      saveLocal();
+      renderNotes();
+    });
+
+    notesContainer.addEventListener("click", (e) => {
+      const delBtn = e.target.closest("button[data-del-note]");
+      if (!delBtn) return;
+      const id = delBtn.dataset.delNote;
+      localData.notes = localData.notes.filter((n) => n.id !== id);
+      saveLocal();
+      renderNotes();
+    });
+
+    // Assistente Virtual
+    const assistantLog = document.getElementById("assistantLog");
+
+    function buildAssistantReply(userText) {
+      const clean = userText.trim().toLowerCase();
+      if (clean === "help" || clean === "ajuda" || clean === "?") {
+        return t("assistantHelp");
+      }
+      if (clean === "notes" || clean === "notas") {
+        return t("assistantNotesReply", { count: String(localData.notes.length) });
+      }
+      if (clean === "clue" || clean === "dica" || clean === "pista") {
+        return t("assistantClueReply");
+      }
+      return t("assistantFallback", { msg: userText.trim() });
+    }
+
+    function renderAssistant() {
+      assistantLog.innerHTML = "";
+      const greetingDiv = document.createElement("div");
+      greetingDiv.className = "chat-msg incoming";
+      greetingDiv.innerHTML = `
+        <div class="chat-sender">SYS-96</div>
+        <div>${escapeHtml(t("assistantGreeting"))}</div>
+      `;
+      assistantLog.appendChild(greetingDiv);
+
+      localData.assistantHistory.forEach((entry) => {
+        const isUser = entry.role === "user";
+        const div = document.createElement("div");
+        div.className = `chat-msg ${isUser ? "outgoing" : "incoming"}`;
+        div.innerHTML = `
+          <div class="chat-sender">${escapeHtml(isUser ? t("youLabel") : "SYS-96")}</div>
+          <div>${escapeHtml(entry.text)}</div>
+        `;
+        assistantLog.appendChild(div);
+      });
+
+      assistantLog.scrollTop = assistantLog.scrollHeight;
+    }
+
+    document.getElementById("assistantForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("assistantInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+
+      const replyText = buildAssistantReply(text);
+      localData.assistantHistory.push({ role: "user", text });
+      localData.assistantHistory.push({ role: "bot", text: replyText });
+      saveLocal();
+      renderAssistant();
+    });
+
+    // Traduções
     const languageSelect = document.getElementById("languageSelect");
 
     function applyStaticTranslations() {
@@ -1125,6 +1535,7 @@
       document.getElementById("alertTitleText").textContent = dict.alertTitle;
       document.getElementById("alertMessageText").textContent = dict.alertMessage;
       document.getElementById("alertIconLabel").textContent = dict.alertIconLabel;
+      document.getElementById("notesShortcutLabel").textContent = dict.notesShortcut;
 
       document.getElementById("windowTitleText").textContent = dict.windowTitle;
       document.getElementById("trashLabel").textContent = dict.trash;
@@ -1140,10 +1551,25 @@
       document.getElementById("tabBtnChat").textContent = dict.tabChat;
       document.getElementById("tabBtnLanguage").textContent = dict.tabLang;
 
+      document.getElementById("subBtnCrew").textContent = dict.subCrew;
+      document.getElementById("subBtnNotes").textContent = dict.subNotes;
+      document.getElementById("subBtnAssistant").textContent = dict.subAssistant;
+
       document.getElementById("feedHeading").textContent = dict.feedHeading;
       document.getElementById("postTitle").placeholder = dict.postTitlePh;
       document.getElementById("postBody").placeholder = dict.postBodyPh;
       document.getElementById("postSubmitBtn").textContent = dict.postBtn;
+
+      document.getElementById("notesHeading").textContent = dict.notesHeading;
+      document.getElementById("noteTitleInput").placeholder = dict.noteTitlePh;
+      document.getElementById("noteBodyInput").placeholder = dict.noteBodyPh;
+      document.getElementById("noteSaveBtn").textContent = dict.noteSaveBtn;
+      document.getElementById("restoreDefaultNotesBtn").textContent = dict.restoreNotesBtn;
+
+      document.getElementById("assistantHeading").textContent = dict.assistantHeading;
+      document.getElementById("assistantDesc").textContent = dict.assistantDesc;
+      document.getElementById("assistantInput").placeholder = dict.assistantPh;
+      document.getElementById("assistantSendBtn").textContent = dict.assistantSendBtn;
 
       document.getElementById("sendReqHeading").textContent = dict.sendReqHeading;
       document.getElementById("friendNameInput").placeholder = dict.friendInputPh;
@@ -1199,6 +1625,8 @@
       renderProfile();
       renderFriendsAndRequests();
       renderFeed();
+      renderNotes();
+      renderAssistant();
       renderChat();
     }
 
@@ -1329,6 +1757,7 @@
         btn.classList.add("active-tab");
         document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
         if (btn.dataset.tab === "chat") renderChat();
+        if (btn.dataset.tab === "home") renderNotes();
       });
     });
 
