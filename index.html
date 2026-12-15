@@ -453,7 +453,6 @@
   </style>
 </head>
 <body>
-  <!-- POPUP DE ALERTA -->
   <div class="modal-backdrop" id="commAlertModal" role="dialog" aria-modal="true" aria-labelledby="alertTitleText">
     <div class="alert-modal">
       <div class="title-bar">
@@ -540,7 +539,6 @@
                 <button type="button" data-tab="language" id="tabBtnLanguage">Language</button>
               </nav>
 
-              <!-- HOME (COM BOTÕES DE CREW/WALL, ANOTAÇÕES E ASSISTENTE VIRTUAL) -->
               <section id="tab-home" class="tab-content active">
                 <div class="subtabs" id="homeSubtabsNav">
                   <button type="button" class="active-subtab" data-subtab="crew" id="subBtnCrew">Crew / Wall</button>
@@ -548,7 +546,6 @@
                   <button type="button" data-subtab="assistant" id="subBtnAssistant">Virtual Assistant</button>
                 </div>
 
-                <!-- SUB-ABA 1: CREW / WALL -->
                 <div id="subpanel-crew" class="home-subpanel active">
                   <h3 id="feedHeading">Crew Wall (Thread Style)</h3>
                   <form id="postForm">
@@ -563,11 +560,10 @@
                   <div id="feedContainer"></div>
                 </div>
 
-                <!-- SUB-ABA 2: ANOTAÇÕES (NOTEPAD) -->
                 <div id="subpanel-notes" class="home-subpanel">
                   <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
                     <img id="notesHeadingIcon" src="ico/notepad_1.ico" alt="Notes" style="width: 24px; height: 24px; image-rendering: pixelated;" />
-                    <h3 id="notesHeading" style="margin: 0;">ARG Notes</h3>
+                    <h3 id="notesHeading" style="margin: 0;">Notes</h3>
                   </div>
 
                   <form id="noteForm">
@@ -575,7 +571,7 @@
                     <textarea id="noteBodyInput" rows="3" required></textarea>
                     <div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">
                       <button type="submit" id="noteSaveBtn">Save note</button>
-                      <button type="button" id="restoreDefaultNotesBtn">Restore tutorial notes</button>
+                      <button type="button" id="restoreDefaultNotesBtn">Restore initial notes</button>
                     </div>
                   </form>
 
@@ -583,11 +579,10 @@
                   <div id="notesContainer"></div>
                 </div>
 
-                <!-- SUB-ABA 3: ASSISTENTE VIRTUAL -->
                 <div id="subpanel-assistant" class="home-subpanel">
                   <h3 id="assistantHeading">UXE-96 Virtual Assistant</h3>
                   <p id="assistantDesc" style="font-size: 12px; color: var(--muted); margin-top: 0;">
-                    Ask for clues, check your notes, or test ARG commands.
+                    Ask questions, check your notes, or test commands.
                   </p>
 
                   <div class="chat-log" id="assistantLog"></div>
@@ -599,7 +594,6 @@
                 </div>
               </section>
 
-              <!-- FRIENDS -->
               <section id="tab-friends" class="tab-content">
                 <h3 id="sendReqHeading">Send Friend Request</h3>
                 <form id="addFriendForm" class="row-inline">
@@ -617,7 +611,6 @@
                 <div id="friendsList"></div>
               </section>
 
-              <!-- PRIVATE CHAT -->
               <section id="tab-chat" class="tab-content">
                 <h3 id="chatHeading">Private Chat</h3>
                 <label for="chatFriendSelect"><strong id="lblChatWith">Chat with:</strong></label>
@@ -631,7 +624,6 @@
                 </form>
               </section>
 
-              <!-- LANGUAGE & ICONS -->
               <section id="tab-language" class="tab-content">
                 <h3 id="langTabHeading">Language / Idioma</h3>
                 <label for="languageSelect"><strong id="lblSelectLang">Select language:</strong></label>
@@ -674,14 +666,36 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
-    // =========================================================================
-    // TEXTOS DAS 2 NOTAS INICIAIS (TUTORIAL DO ARG) — EDITE AQUI QUANDO QUISER
-    // =========================================================================
-    const TUTORIAL_NOTE_1_TITLE = "01 - Presentation";
-    const TUTORIAL_NOTE_1_TEXT = "[Presentation note placeholder - describe what goes in Note 1 here.]";
+    const TUTORIAL_NOTE_1_TITLE = "01 - Apresentação";
+    const TUTORIAL_NOTE_1_TEXT = "Olá usuario, já posso considerar você como novato pra esse site, apesar dele estar em desenvolvimento, eu ainda vou tentar arrumar varias coisas, como você pode ver, é um site totalmente inspirado em sites como Orkut, Reddit, e etc, sites mais interativos, o site vai ter coisas escondidas, pois eu acho interessante esconder conteudos misteriosos pra que os mais espertos sejam muito ligeiros pra resolver, e eu acho que você é um deles.";
 
-    const TUTORIAL_NOTE_2_TITLE = "02 - Second Note";
-    const TUTORIAL_NOTE_2_TEXT = "[Second note placeholder - describe what goes in Note 2 here.]";
+    const TUTORIAL_NOTE_2_TITLE = "02 - Códigos do Dev";
+    const TUTORIAL_NOTE_2_TEXT = [
+      "eu anotei uns pequenos codigos. . . então nao repare muito nisso, apenas saiba que isso só é coisas exclusivas de progamação pro desenvolvedor(Eu)",
+      "",
+      "9974817",
+      "1880367",
+      "4667886",
+      "5044538",
+      "6279707",
+      "5387076",
+      "8040252",
+      "4156100",
+      "1629627",
+      "5025075",
+      "8173693",
+      "3451224",
+      "2793087",
+      "1358865",
+      "9530584",
+      "1443524",
+      "8311073",
+      "3467495",
+      "2840686",
+      "2050943",
+      "6039314",
+      "1060831"
+    ].join("\n");
 
     const FIREBASE_CONFIG = {
       apiKey: "",
@@ -735,22 +749,21 @@
         noPosts: "No threads posted yet. Create the first one above.",
         replyPh: "Reply to thread...",
         replyBtn: "Reply",
-        notesHeading: "ARG Notes",
+        notesHeading: "Notes",
         noteTitlePh: "Note title...",
-        noteBodyPh: "Write your ARG note or clue...",
+        noteBodyPh: "Write your note...",
         noteSaveBtn: "Save note",
-        restoreNotesBtn: "Restore tutorial notes",
+        restoreNotesBtn: "Restore initial notes",
         deleteNoteBtn: "Delete",
         noNotes: "No notes saved.",
         assistantHeading: "UXE-96 Virtual Assistant",
-        assistantDesc: "Ask for clues, check your notes, or test ARG commands.",
-        assistantPh: "Type a message or command (e.g. help, notes, clue)...",
+        assistantDesc: "Ask questions, check your notes, or test commands.",
+        assistantPh: "Type a message or command (e.g. help, notes)...",
         assistantSendBtn: "Ask",
-        assistantGreeting: "SYS-96 Assistant online. Type 'help' to see available ARG commands or check your 2 tutorial notes in Notes.",
-        assistantHelp: "Commands: 'help' (list commands), 'notes' (count/read your notes), 'clue' (ARG hint), or ask anything about UXE-96.",
-        assistantNotesReply: "You currently have {count} note(s) in Notes. Open the Notes sub-tab to inspect the tutorial entries.",
-        assistantClueReply: "ARG Hint: read both tutorial notes in the Notes tab carefully and keep an eye on strange details across the system.",
-        assistantFallback: "SYS-96 heard: \"{msg}\". Try typing 'help', 'notes', or 'clue' while your ARG events are being wired up.",
+        assistantGreeting: "SYS-96 Assistant online. Type 'help' to see available commands or check your initial notes in Notes.",
+        assistantHelp: "Commands: 'help' (list commands), 'notes' (count your notes).",
+        assistantNotesReply: "You currently have {count} note(s) in Notes. Open the Notes sub-tab to read them.",
+        assistantFallback: "SYS-96 heard: \"{msg}\". Try typing 'help' or 'notes'.",
         sendReqHeading: "Send Friend Request",
         friendInputPh: "Enter your friend's exact nick...",
         sendReqBtn: "Send request",
@@ -817,22 +830,21 @@
         noPosts: "まだスレッドがありません。上から投稿してください。",
         replyPh: "スレッドに返信...",
         replyBtn: "返信",
-        notesHeading: "ARG メモ",
+        notesHeading: "メモ",
         noteTitlePh: "メモのタイトル...",
-        noteBodyPh: "ARGのメモや手がかりを書く...",
+        noteBodyPh: "メモを書く...",
         noteSaveBtn: "メモを保存",
-        restoreNotesBtn: "チュートリアルメモを復元",
+        restoreNotesBtn: "初期メモを復元",
         deleteNoteBtn: "削除",
         noNotes: "メモはありません。",
         assistantHeading: "UXE-96 仮想アシスタント",
-        assistantDesc: "手がかりを聞いたり、メモを確認したり、ARGコマンドを試せます。",
-        assistantPh: "メッセージやコマンドを入力（例：help, notes, clue）...",
+        assistantDesc: "質問したり、メモを確認したり、コマンドを試せます。",
+        assistantPh: "メッセージやコマンドを入力（例：help, notes）...",
         assistantSendBtn: "送信",
         assistantGreeting: "SYS-96 アシスタント起動完了。'help' と入力するとコマンド一覧を確認できます。",
-        assistantHelp: "コマンド：'help'（一覧）、'notes'（メモ数確認）、'clue'（ヒント）。",
-        assistantNotesReply: "現在 {count} 件のメモがあります。メモタブからチュートリアルメモを確認してください。",
-        assistantClueReply: "ARGヒント：メモタブにある2つのチュートリアルメモをよく読んでみてください。",
-        assistantFallback: "SYS-96 受信：「{msg}」。'help'、'notes'、'clue' を試してみてください。",
+        assistantHelp: "コマンド：'help'（一覧）、'notes'（メモ数確認）。",
+        assistantNotesReply: "現在 {count} 件のメモがあります。メモタブから確認してください。",
+        assistantFallback: "SYS-96 受信：「{msg}」。'help' や 'notes' を試してみてください。",
         sendReqHeading: "フレンド申請を送る",
         friendInputPh: "相手の正確なニックネームを入力...",
         sendReqBtn: "申請を送る",
@@ -899,22 +911,21 @@
         noPosts: "还没有帖子，在上方发布第一条吧。",
         replyPh: "回复帖子...",
         replyBtn: "回复",
-        notesHeading: "ARG 记事本",
+        notesHeading: "记事本",
         noteTitlePh: "笔记标题...",
-        noteBodyPh: "写下你的 ARG 笔记或线索...",
+        noteBodyPh: "写下你的笔记...",
         noteSaveBtn: "保存笔记",
-        restoreNotesBtn: "恢复教程笔记",
+        restoreNotesBtn: "恢复初始笔记",
         deleteNoteBtn: "删除",
         noNotes: "暂无笔记。",
         assistantHeading: "UXE-96 虚拟助手",
-        assistantDesc: "询问线索、查看笔记或测试 ARG 指令。",
-        assistantPh: "输入消息或指令（例如 help、notes、clue）...",
+        assistantDesc: "提问、查看笔记或测试指令。",
+        assistantPh: "输入消息或指令（例如 help、notes）...",
         assistantSendBtn: "发送",
-        assistantGreeting: "SYS-96 助手已上线。输入 'help' 查看可用指令，或到记事本查看两条教程笔记。",
-        assistantHelp: "指令：'help'（指令列表）、'notes'（笔记数量）、'clue'（ARG 提示）。",
-        assistantNotesReply: "你当前有 {count} 条笔记。可在记事本中查看教程内容。",
-        assistantClueReply: "ARG 提示：仔细阅读记事本中的两条教程笔记，留意系统里的细节。",
-        assistantFallback: "SYS-96 收到：“{msg}”。可以试试输入 'help'、'notes' 或 'clue'。",
+        assistantGreeting: "SYS-96 助手已上线。输入 'help' 查看可用指令，或到记事本查看初始笔记。",
+        assistantHelp: "指令：'help'（指令列表）、'notes'（笔记数量）。",
+        assistantNotesReply: "你当前有 {count} 条笔记。可在记事本中查看。",
+        assistantFallback: "SYS-96 收到：“{msg}”。可以试试输入 'help' 或 'notes'。",
         sendReqHeading: "发送好友请求",
         friendInputPh: "输入好友的确切昵称...",
         sendReqBtn: "发送请求",
@@ -981,22 +992,21 @@
         noPosts: "Aún no hay hilos. Crea el primero arriba.",
         replyPh: "Responder en el hilo...",
         replyBtn: "Responder",
-        notesHeading: "Notas del ARG",
+        notesHeading: "Notas",
         noteTitlePh: "Título de la nota...",
-        noteBodyPh: "Escribe tu nota o pista del ARG...",
+        noteBodyPh: "Escribe tu nota...",
         noteSaveBtn: "Guardar nota",
-        restoreNotesBtn: "Restaurar notas tutoriales",
+        restoreNotesBtn: "Restaurar notas iniciales",
         deleteNoteBtn: "Borrar",
         noNotes: "No hay notas guardadas.",
         assistantHeading: "Asistente Virtual UXE-96",
-        assistantDesc: "Pide pistas, revisa tus notas o prueba comandos del ARG.",
-        assistantPh: "Escribe un mensaje o comando (ej. help, notes, clue)...",
+        assistantDesc: "Haz preguntas, revisa tus notas o prueba comandos.",
+        assistantPh: "Escribe un mensaje o comando (ej. help, notes)...",
         assistantSendBtn: "Preguntar",
-        assistantGreeting: "Asistente SYS-96 listo. Escribe 'help' para ver comandos o abre Notas para leer las 2 notas tutoriales.",
-        assistantHelp: "Comandos: 'help' (comandos), 'notes' (conteo de notas), 'clue' (pista del ARG).",
-        assistantNotesReply: "Tienes {count} nota(s) guardada(s). Abre la pestaña Notas para ver las tutoriales.",
-        assistantClueReply: "Pista ARG: lee bien las dos notas tutoriales en Notas y fíjate en los detalles del sistema.",
-        assistantFallback: "SYS-96 recibió: \"{msg}\". Prueba escribir 'help', 'notes' o 'clue'.",
+        assistantGreeting: "Asistente SYS-96 listo. Escribe 'help' para ver comandos o abre Notas para leer las notas iniciales.",
+        assistantHelp: "Comandos: 'help' (comandos), 'notes' (conteo de notas).",
+        assistantNotesReply: "Tienes {count} nota(s) guardada(s). Abre la pestaña Notas para verlas.",
+        assistantFallback: "SYS-96 recibió: \"{msg}\". Prueba escribir 'help' o 'notes'.",
         sendReqHeading: "Enviar Solicitud de Amistad",
         friendInputPh: "Escribe el apodo exacto de tu amigo...",
         sendReqBtn: "Enviar solicitud",
@@ -1063,22 +1073,21 @@
         noPosts: "Nenhuma thread postada ainda. Crie a primeira acima.",
         replyPh: "Responder na thread...",
         replyBtn: "Responder",
-        notesHeading: "Anotações do ARG",
+        notesHeading: "Anotações",
         noteTitlePh: "Título da anotação...",
-        noteBodyPh: "Escreva sua anotação ou pista do ARG...",
+        noteBodyPh: "Escreva sua anotação...",
         noteSaveBtn: "Salvar anotação",
-        restoreNotesBtn: "Restaurar notas iniciais",
+        restoreNotesBtn: "Restaurar anotações iniciais",
         deleteNoteBtn: "Excluir",
         noNotes: "Nenhuma anotação salva.",
         assistantHeading: "Assistente Virtual UXE-96",
-        assistantDesc: "Peça dicas, confira suas anotações ou teste comandos do ARG.",
-        assistantPh: "Digite uma mensagem ou comando (ex.: help, notes, clue)...",
+        assistantDesc: "Tire dúvidas, confira suas anotações ou teste comandos.",
+        assistantPh: "Digite uma mensagem ou comando (ex.: help, notes)...",
         assistantSendBtn: "Perguntar",
         assistantGreeting: "Assistente SYS-96 online. Digite 'help' para ver comandos ou abra Anotações para ler as 2 notas iniciais.",
-        assistantHelp: "Comandos: 'help' (lista), 'notes' (contagem de notas), 'clue' (dica do ARG).",
-        assistantNotesReply: "Você tem {count} anotação(ões) salva(s). Veja as notas iniciais na aba Anotações.",
-        assistantClueReply: "Dica do ARG: leia as duas anotações iniciais com atenção e observe os detalhes do sistema.",
-        assistantFallback: "SYS-96 recebeu: \"{msg}\". Tente digitar 'help', 'notes' ou 'clue'.",
+        assistantHelp: "Comandos: 'help' (lista), 'notes' (contagem de anotações).",
+        assistantNotesReply: "Você tem {count} anotação(ões) salva(s). Veja na aba Anotações.",
+        assistantFallback: "SYS-96 recebeu: \"{msg}\". Tente digitar 'help' ou 'notes'.",
         sendReqHeading: "Enviar Pedido de Amizade",
         friendInputPh: "Digite o nick exato do seu amigo...",
         sendReqBtn: "Enviar pedido",
@@ -1145,22 +1154,21 @@
         noPosts: "Ainda não há tópicos publicados. Cria o primeiro acima.",
         replyPh: "Responder no tópico...",
         replyBtn: "Responder",
-        notesHeading: "Anotações do ARG",
+        notesHeading: "Anotações",
         noteTitlePh: "Título da anotação...",
-        noteBodyPh: "Escreve a tua anotação ou pista do ARG...",
+        noteBodyPh: "Escreve a tua anotação...",
         noteSaveBtn: "Guardar anotação",
-        restoreNotesBtn: "Repor notas iniciais",
+        restoreNotesBtn: "Repor anotações iniciais",
         deleteNoteBtn: "Eliminar",
         noNotes: "Sem anotações guardadas.",
         assistantHeading: "Assistente Virtual UXE-96",
-        assistantDesc: "Pede dicas, vê as tuas anotações ou testa comandos do ARG.",
-        assistantPh: "Escreve uma mensagem ou comando (ex.: help, notes, clue)...",
+        assistantDesc: "Tira dúvidas, vê as tuas anotações ou testa comandos.",
+        assistantPh: "Escreve uma mensagem ou comando (ex.: help, notes)...",
         assistantSendBtn: "Perguntar",
         assistantGreeting: "Assistente SYS-96 online. Escreve 'help' para ver comandos ou abre Anotações para ler as 2 notas iniciais.",
-        assistantHelp: "Comandos: 'help' (lista), 'notes' (contagem de notas), 'clue' (dica do ARG).",
-        assistantNotesReply: "Tens {count} anotação(ões) guardada(s). Vê as notas iniciais em Anotações.",
-        assistantClueReply: "Dica do ARG: lê bem as duas anotações iniciais e repara nos detalhes do sistema.",
-        assistantFallback: "SYS-96 recebeu: \"{msg}\". Tenta escrever 'help', 'notes' ou 'clue'.",
+        assistantHelp: "Comandos: 'help' (lista), 'notes' (contagem de anotações).",
+        assistantNotesReply: "Tens {count} anotação(ões) guardada(s). Vê em Anotações.",
+        assistantFallback: "SYS-96 recebeu: \"{msg}\". Tenta escrever 'help' ou 'notes'.",
         sendReqHeading: "Enviar Pedido de Amizade",
         friendInputPh: "Escreve o nick exato do teu amigo...",
         sendReqBtn: "Enviar pedido",
@@ -1196,7 +1204,7 @@
       }
     };
 
-    const LOCAL_KEY = "uxe96_social_v2";
+    const LOCAL_KEY = "uxe96_social_v4";
 
     function getDefaultNotes() {
       return [
@@ -1290,7 +1298,6 @@
       return alias ? `${alias} (@${friendNick})` : `@${friendNick}`;
     }
 
-    // Popup de alerta
     const commAlertModal = document.getElementById("commAlertModal");
     const closeAlertOkBtn = document.getElementById("closeAlertOkBtn");
     const closeAlertTopBtn = document.getElementById("closeAlertTopBtn");
@@ -1308,7 +1315,6 @@
     closeAlertTopBtn.addEventListener("click", closeAlertModal);
     reopenAlertBtn.addEventListener("click", openAlertModal);
 
-    // Ícones da pasta ico/
     const appIconImg = document.getElementById("appIconImg");
     const notepadShortcutImg = document.getElementById("notepadShortcutImg");
     const notesHeadingIcon = document.getElementById("notesHeadingIcon");
@@ -1376,7 +1382,6 @@
       renderIcons();
     });
 
-    // Sub-abas da Home
     function switchHomeSubtab(subtabName) {
       document.querySelectorAll("#homeSubtabsNav button").forEach((b) => {
         b.classList.toggle("active-subtab", b.dataset.subtab === subtabName);
@@ -1398,7 +1403,6 @@
       switchHomeSubtab("notes");
     });
 
-    // Anotações (Notes)
     const notesContainer = document.getElementById("notesContainer");
 
     function renderNotes() {
@@ -1468,7 +1472,6 @@
       renderNotes();
     });
 
-    // Assistente Virtual
     const assistantLog = document.getElementById("assistantLog");
 
     function buildAssistantReply(userText) {
@@ -1478,9 +1481,6 @@
       }
       if (clean === "notes" || clean === "notas") {
         return t("assistantNotesReply", { count: String(localData.notes.length) });
-      }
-      if (clean === "clue" || clean === "dica" || clean === "pista") {
-        return t("assistantClueReply");
       }
       return t("assistantFallback", { msg: userText.trim() });
     }
@@ -1523,7 +1523,6 @@
       renderAssistant();
     });
 
-    // Traduções
     const languageSelect = document.getElementById("languageSelect");
 
     function applyStaticTranslations() {
